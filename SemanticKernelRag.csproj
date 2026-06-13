@@ -1,0 +1,37 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>SemanticKernelRag</RootNamespace>
+    <!-- Semantic Kernel marks the embedding/abstraction APIs as experimental.
+         These pragmas/NoWarn keep the build clean while using the documented pattern. -->
+    <NoWarn>$(NoWarn);SKEXP0001;SKEXP0010</NoWarn>
+  </PropertyGroup>
+
+  <!-- The Web API lives in api/ as its own project; don't compile it here. -->
+  <ItemGroup>
+    <Compile Remove="api\**\*.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Meta-package: pulls in SK Core + the OpenAI / Azure OpenAI connectors.
+         Pin to a known-good 1.x; bump to the latest 1.x if you like. -->
+    <PackageReference Include="Microsoft.SemanticKernel" Version="1.32.0" />
+    <PackageReference Include="Microsoft.Extensions.Configuration" Version="8.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Configuration.Json" Version="8.0.1" />
+    <PackageReference Include="Microsoft.Extensions.Configuration.EnvironmentVariables" Version="8.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="appsettings.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="data\**\*">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>SemanticKernelRag.Api</RootNamespace>
+    <!-- SK marks the embedding/abstraction APIs experimental; suppress those IDs. -->
+    <NoWarn>$(NoWarn);SKEXP0001;SKEXP0010</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.SemanticKernel" Version="1.32.0" />
+    <PackageReference Include="Swashbuckle.AspNetCore" Version="6.6.2" />
+  </ItemGroup>
+
+  <!-- Reuse the same RagService + InMemoryVectorStore the console app uses,
+       instead of duplicating them. -->
+  <ItemGroup>
+    <Compile Include="..\Services\InMemoryVectorStore.cs" Link="Services\InMemoryVectorStore.cs" />
+    <Compile Include="..\Services\RagService.cs" Link="Services\RagService.cs" />
+  </ItemGroup>
+
+  <!-- Copy the shared sample documents into this project's output. -->
+  <ItemGroup>
+    <Content Include="..\data\**\*" Link="data\%(RecursiveDir)%(Filename)%(Extension)">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,23 @@
+## .NET
+bin/
+obj/
+*.user
+*.suo
+.vs/
+*.vsidx
+.vscode/
+
+## NuGet
+packages/
+*.nupkg
+project.lock.json
+
+## Secrets & local config
+appsettings.Development.json
+*.local.json
+.env
+secrets.json
+
+## OS
+.DS_Store
+Thumbs.db

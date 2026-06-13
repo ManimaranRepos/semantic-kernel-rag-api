@@ -1,0 +1,30 @@
+@host = http://localhost:5080
+
+### Health check (also shows how many chunks are indexed)
+GET {{host}}/health
+
+### Ask a question grounded in the bundled sample docs
+POST {{host}}/ask
+Content-Type: application/json
+
+{
+  "question": "How many vacation days do employees get?",
+  "topK": 4
+}
+
+### Ingest your own document
+POST {{host}}/documents
+Content-Type: application/json
+
+{
+  "source": "refund-policy.md",
+  "text": "Customers may return any unopened product within 30 days for a full refund. Opened products can be returned within 14 days for store credit."
+}
+
+### Ask about the document you just ingested
+POST {{host}}/ask
+Content-Type: application/json
+
+{
+  "question": "What is the refund window for opened products?"
+}
